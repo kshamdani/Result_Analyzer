@@ -19,7 +19,7 @@ import java.util.Set;
  * is a candidate, and an excluded one is not) and before weights are added up.
  *
  * Ranking: by fraction of the maximum (earned divided by maximum), so a 4/5 quiz beats a
- * 7/10 quiz. Fractions are compared by cross-multiplication, which is exact (no division).
+ * 7/10 quiz. Fractions are compared by cross multiplication, which is exact (no division).
  *
  * Ties: the assessment configured earlier is dropped first. The sort is stable and the
  * candidates arrive in configuration order, so the answer never depends on hash order.

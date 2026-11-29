@@ -24,7 +24,15 @@ public final class SyntheticData {
      * @return the assessments in configuration order
      */
     public static List<Assessment> sampleAssessments() {
-        return null; 
+        return List.of(
+                assessment("Q1", "quiz", 10, 5),
+                assessment("Q2", "quiz", 10, 5),
+                assessment("Q3", "quiz", 10, 5),
+                assessment("A1", "assignment", 100, 10),
+                assessment("A2", "assignment", 100, 10),
+                assessment("A3", "assignment", 100, 10),
+                assessment("MIDTERM", "exam", 50, 25),
+                assessment("FINAL", "exam", 100, 30));
     }
 
     /**
@@ -36,10 +44,27 @@ public final class SyntheticData {
      * @return a ready Gradebook with a required total weight of 100
      */
     public static Gradebook generate(int learners, long seed) {
-        return null; 
+        Gradebook book = new Gradebook(BigDecimal.valueOf(100));
+        for (Assessment a : sampleAssessments()) {
+            book.addAssessment(a);
+        }
+        Random random = new Random(seed);
+        for (int i = 1; i <= learners; i++) {
+            String id = String.format("SYN-%03d", i);
+            book.addLearner(id);
+            for (Assessment a : book.assessments()) {
+                if (random.nextInt(10) == 0) {
+                    book.markMissing(id, a.id());
+                } else {
+                    int tenths = random.nextInt(a.maxScore().movePointRight(1).intValueExact() + 1);
+                    book.recordScore(id, a.id(), BigDecimal.valueOf(tenths, 1));
+                }
+            }
+        }
+        return book;
     }
 
     private static Assessment assessment(String id, String category, int max, int weight) {
-        return null; 
+        return new Assessment(id, category, BigDecimal.valueOf(max), BigDecimal.valueOf(weight));
     }
 }
