@@ -24,7 +24,7 @@ public sealed interface Score {
      * @throws IllegalArgumentException if the value is null or negative
      */
     static Score recorded(BigDecimal value) {
-        return null; 
+        return new Recorded(value);
     }
 
     /**
@@ -41,10 +41,15 @@ public sealed interface Score {
          * @throws IllegalArgumentException if the value is null or negative
          */
         public Recorded {
-            
+            if (value == null) {
+                throw new IllegalArgumentException("Score value is required");
+            }
+            if (value.signum() < 0) {
+                throw new IllegalArgumentException("Score cannot be negative");
+            }
+        }
     }
 
     /** No result has been recorded. How this counts is decided by the calculation policy. */
     record Missing() implements Score {}
-}
 }
