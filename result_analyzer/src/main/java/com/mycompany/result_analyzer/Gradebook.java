@@ -28,6 +28,7 @@ import java.util.TreeMap;
  * @author Koosha Shamdani
  */
 public final class Gradebook {
+
     private final BigDecimal requiredTotalWeight;
     private final Map<String, Assessment> assessments = new LinkedHashMap<>();
     private final Map<String, Map<String, Score>> scoresByLearner = new TreeMap<>();
@@ -39,7 +40,10 @@ public final class Gradebook {
      * @throws IllegalArgumentException if it is null or not above zero
      */
     public Gradebook(BigDecimal requiredTotalWeight) {
-        
+        if (requiredTotalWeight == null || requiredTotalWeight.signum() <= 0) {
+            throw new IllegalArgumentException("Required total weight must be greater than zero");
+        }
+        this.requiredTotalWeight = requiredTotalWeight;
     }
 
     /**
@@ -48,7 +52,7 @@ public final class Gradebook {
      * @return the required total
      */
     public BigDecimal requiredTotalWeight() {
-        return null; 
+        return requiredTotalWeight;
     }
 
     /**
@@ -59,7 +63,18 @@ public final class Gradebook {
      *     push the total weight above the required total
      */
     public void addAssessment(Assessment assessment) {
-   
+        if (assessment == null) {
+            throw new IllegalArgumentException("Assessment is required");
+        }
+        if (assessments.containsKey(assessment.id())) {
+            throw new IllegalArgumentException("Duplicate assessment id " + assessment.id());
+        }
+        if (totalWeight().add(assessment.weight()).compareTo(requiredTotalWeight) > 0) {
+            throw new IllegalArgumentException(
+                    "Adding " + assessment.id() + " would exceed the required total weight of "
+                            + requiredTotalWeight.stripTrailingZeros().toPlainString());
+        }
+        assessments.put(assessment.id(), assessment);
     }
 
     /**
@@ -68,7 +83,7 @@ public final class Gradebook {
      * @return an unmodifiable copy
      */
     public List<Assessment> assessments() {
-        return null; 
+        return List.copyOf(assessments.values());
     }
 
     /**
@@ -78,7 +93,11 @@ public final class Gradebook {
      * @throws IllegalArgumentException if the id is invalid or already used
      */
     public void addLearner(String learnerId) {
-       
+        Ids.require(learnerId, "Learner id");
+        if (scoresByLearner.containsKey(learnerId)) {
+            throw new IllegalArgumentException("Duplicate learner id " + learnerId);
+        }
+        scoresByLearner.put(learnerId, new HashMap<>());
     }
 
     /**
@@ -87,7 +106,7 @@ public final class Gradebook {
      * @return an unmodifiable copy
      */
     public List<String> learnerIds() {
-        return null; 
+        return List.copyOf(scoresByLearner.keySet());
     }
 
     /**
@@ -99,7 +118,15 @@ public final class Gradebook {
      * @throws IllegalArgumentException if either id is unknown or the points are out of range
      */
     public void recordScore(String learnerId, String assessmentId, BigDecimal points) {
-        
+        Map<String, Score> learner = learner(learnerId);
+        Assessment assessment = assessment(assessmentId);
+        Score score = Score.recorded(points); // rejects null and negatives
+        if (points.compareTo(assessment.maxScore()) > 0) {
+            throw new IllegalArgumentException(
+                    "Score " + points.toPlainString() + " is above the maximum "
+                            + assessment.maxScore().toPlainString() + " for " + assessmentId);
+        }
+        learner.put(assessmentId, score);
     }
 
     /**
@@ -110,7 +137,9 @@ public final class Gradebook {
      * @throws IllegalArgumentException if either id is unknown
      */
     public void markMissing(String learnerId, String assessmentId) {
-        
+        Map<String, Score> learner = learner(learnerId);
+        assessment(assessmentId);
+        learner.put(assessmentId, Score.MISSING);
     }
 
     /**
@@ -122,7 +151,9 @@ public final class Gradebook {
      * @throws IllegalArgumentException if either id is unknown
      */
     public Score scoreOf(String learnerId, String assessmentId) {
-        return null; 
+        Map<String, Score> learner = learner(learnerId);
+        assessment(assessmentId);
+        return learner.getOrDefault(assessmentId, Score.MISSING);
     }
 
     /**
@@ -131,7 +162,11 @@ public final class Gradebook {
      * @return the current total weight
      */
     public BigDecimal totalWeight() {
-        return null; 
+        BigDecimal total = BigDecimal.ZERO;
+        for (Assessment a : assessments.values()) {
+            total = total.add(a.weight());
+        }
+        return total;
     }
 
     /**
@@ -140,7 +175,7 @@ public final class Gradebook {
      * @return true if results may be calculated
      */
     public boolean isConfigurationComplete() {
-        return false;  
+        return totalWeight().compareTo(requiredTotalWeight) == 0;
     }
 
     /**
@@ -152,14 +187,37 @@ public final class Gradebook {
      * @throws IllegalStateException if the weights do not add up to the required total
      */
     public ResultReport calculate(CalculationPolicy policy) {
-        return null; 
+        if (policy == null) {
+            throw new IllegalArgumentException("Policy is required");
+        }
+        if (!isConfigurationComplete()) {
+            throw new IllegalStateException(
+                    "Assessment weights total " + totalWeight().stripTrailingZeros().toPlainString()
+                            + " but must total "
+                            + requiredTotalWeight.stripTrailingZeros().toPlainString());
+        }
+        List<Assessment> configured = assessments();
+        List<LearnerResult> results = new ArrayList<>();
+        for (Map.Entry<String, Map<String, Score>> e : scoresByLearner.entrySet()) {
+            results.add(policy.calculate(new LearnerRecord(e.getKey(), e.getValue()), configured));
+        }
+        return new ResultReport(
+                policy.name(), policy.description(), requiredTotalWeight, results);
     }
 
     private Map<String, Score> learner(String learnerId) {
-       return null; 
+        Map<String, Score> learner = scoresByLearner.get(learnerId);
+        if (learner == null) {
+            throw new IllegalArgumentException("Unknown learner " + learnerId);
+        }
+        return learner;
     }
 
     private Assessment assessment(String assessmentId) {
-        return null; 
+        Assessment assessment = assessments.get(assessmentId);
+        if (assessment == null) {
+            throw new IllegalArgumentException("Unknown assessment " + assessmentId);
+        }
+        return assessment;
     }
 }
