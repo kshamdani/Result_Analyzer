@@ -15,7 +15,7 @@ import java.math.BigDecimal;
  * @param weight this assessment's share of the course total, greater than zero
  * @author Koosha Shamdani
  */
-public record Assessment(String id, String category, BigDecimal maxScore, BigDecimal Weight) {
+public record Assessment(String id, String category, BigDecimal maxScore, BigDecimal weight) {
 
     /**
      * Checks every field each time an Assessment is created, so an invalid one cannot exist.
@@ -23,6 +23,13 @@ public record Assessment(String id, String category, BigDecimal maxScore, BigDec
      * @throws IllegalArgumentException if any field breaks the rules
      */
     public Assessment{
-        
+        Ids.require(id, "Assessment id");
+        Ids.require(category, "Category");
+        if (maxScore == null || maxScore.signum() <= 0) {
+            throw new IllegalArgumentException("Maximum score must be greater than zero");
+        }
+        if (weight == null || weight.signum() <= 0) {
+            throw new IllegalArgumentException("Weight must be greater than zero");
+        }
     }
 }
