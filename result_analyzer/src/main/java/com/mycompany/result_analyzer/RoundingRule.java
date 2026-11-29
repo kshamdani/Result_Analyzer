@@ -1,0 +1,51 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Record.java to edit this template
+ */
+package com.mycompany.result_analyzer;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+/**
+ * All earlier arithmetic uses 34 significant digits (MathContext.DECIMAL128), which is working
+ * precision and not a grading decision. Line items are never rounded.
+ *
+ * @param scale digits kept after the decimal point, 0 to 6
+ * @param mode how ties and remainders are resolved, for example HALF_UP
+ * @author Koosha Shamdani
+ */
+public record RoundingRule(int scale, RoundingMode mode) {
+
+    /** One decimal place, halves rounded up: 84.95 becomes 85.0. */
+    public static final RoundingRule ONE_DECIMAL_HALF_UP = new RoundingRule(1, RoundingMode.HALF_UP);
+
+    /**
+     * Validates the rule.
+     *
+     * @throws IllegalArgumentException if the scale is outside 0 to 6 or the mode is missing or
+     *     UNNECESSARY (which would throw during calculation)
+     */
+    public RoundingRule {
+       
+    }
+
+    /**
+     * Rounds a value.
+     *
+     * @param value the exact value
+     * @return the value with this rule's scale and mode applied
+     */
+    public BigDecimal apply(BigDecimal value) {
+        return null;
+    }
+
+    /**
+     * Describes the rule in words for reports.
+     *
+     * @return a short sentence fragment
+     */
+    public String description() {
+        return null; 
+    }
+}
