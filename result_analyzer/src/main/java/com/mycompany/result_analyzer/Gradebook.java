@@ -24,7 +24,7 @@ import java.util.TreeMap;
  *
  * Collections: assessments are a {@link LinkedHashMap} (configuration order is the report's
  * column order); learners are a {@link TreeMap} (reports list learners in id order). Both are keyed
- * by immutable String ids. Not thread-safe: use from one thread, or synchronise externally.
+ * by immutable String ids. Not thread safe: use from one thread, or synchronise externally.
  * @author Koosha Shamdani
  */
 public final class Gradebook {

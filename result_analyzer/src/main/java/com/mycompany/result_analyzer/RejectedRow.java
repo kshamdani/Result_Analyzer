@@ -7,7 +7,7 @@ package com.mycompany.result_analyzer;
 /**
  * One import row that was refused, with the reason.
  *
- * @param lineNumber the 1-based line in the input
+ * @param lineNumber the 1 based line in the input
  * @param content the original line text
  * @param reason why it was rejected
  */

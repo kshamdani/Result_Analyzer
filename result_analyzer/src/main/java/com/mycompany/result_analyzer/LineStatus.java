@@ -16,8 +16,8 @@ public enum LineStatus {
     /** A missing result that the policy left out of the calculation. */
     MISSING_EXCLUDED("missing, excluded from the calculation"),
 
-    /** A result that was set aside by a drop-lowest rule. The recorded score is unchanged. */
-    DROPPED_LOWEST("dropped by drop-lowest rule, not counted");
+    /** A result that was set aside by a drop lowest rule. The recorded score is unchanged. */
+    DROPPED_LOWEST("dropped by drop lowest rule, not counted");
 
     private final String explanation;
 
