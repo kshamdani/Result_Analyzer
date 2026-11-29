@@ -27,7 +27,12 @@ public record RoundingRule(int scale, RoundingMode mode) {
      *     UNNECESSARY (which would throw during calculation)
      */
     public RoundingRule {
-       
+        if (scale < 0 || scale > 6) {
+            throw new IllegalArgumentException("Scale must be 0 to 6");
+        }
+        if (mode == null || mode == RoundingMode.UNNECESSARY) {
+            throw new IllegalArgumentException("A real rounding mode is required");
+        }
     }
 
     /**
@@ -37,7 +42,7 @@ public record RoundingRule(int scale, RoundingMode mode) {
      * @return the value with this rule's scale and mode applied
      */
     public BigDecimal apply(BigDecimal value) {
-        return null;
+        return value.setScale(scale, mode);
     }
 
     /**
@@ -46,6 +51,7 @@ public record RoundingRule(int scale, RoundingMode mode) {
      * @return a short sentence fragment
      */
     public String description() {
-        return null; 
+        return "rounded once, to " + scale + " decimal place(s) using " + mode
+                + ", at the final percentage only";
     }
 }
