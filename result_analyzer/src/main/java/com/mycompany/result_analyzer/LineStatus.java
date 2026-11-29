@@ -22,7 +22,7 @@ public enum LineStatus {
     private final String explanation;
 
     LineStatus(String explanation) {
-        
+        this.explanation = explanation;
     }
 
     /**
@@ -31,7 +31,7 @@ public enum LineStatus {
      * @return a short phrase
      */
     public String explanation() {
-        return null;
+        return explanation;
     }
 
     /**
@@ -40,6 +40,6 @@ public enum LineStatus {
      * @return true for COUNTED and MISSING_SUBSTITUTED
      */
     public boolean isIncluded() {
-        return false;
+        return this == COUNTED || this == MISSING_SUBSTITUTED;
     }
 }

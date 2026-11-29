@@ -17,7 +17,7 @@ public record ImportResult(int accepted, List<RejectedRow> rejected) {
 
     /** Makes the rejected list unmodifiable. */
     public ImportResult {
-        
+        rejected = List.copyOf(rejected);
     }
 
     /**
@@ -26,6 +26,6 @@ public record ImportResult(int accepted, List<RejectedRow> rejected) {
      * @return true if nothing was rejected
      */
     public boolean isClean() {
-        return false; 
+        return rejected.isEmpty();
     }
 }

@@ -24,8 +24,18 @@ public record LearnerRecord(String learnerId, Map<String, Score> scores) {
      *
      * @throws IllegalArgumentException if the id is invalid or the map has a null key or value
      */
-    public LearnerRecord {
-       
+ public LearnerRecord {
+        Ids.require(learnerId, "Learner id");
+        if (scores == null) {
+            throw new IllegalArgumentException("Scores are required");
+        }
+        Map<String, Score> copy = new LinkedHashMap<>();
+        for (Map.Entry<String, Score> e : scores.entrySet()) {
+            copy.put(
+                    Objects.requireNonNull(e.getKey(), "assessment id"),
+                    Objects.requireNonNull(e.getValue(), "score"));
+        }
+        scores = Collections.unmodifiableMap(copy);
     }
 
     /**
@@ -35,6 +45,6 @@ public record LearnerRecord(String learnerId, Map<String, Score> scores) {
      * @return the recorded score, or {@link Score#MISSING} if nothing was recorded
      */
     public Score scoreFor(String assessmentId) {
-        return null; 
+        return scores.getOrDefault(assessmentId, Score.MISSING);
     }
 }
