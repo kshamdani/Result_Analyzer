@@ -32,7 +32,7 @@ public enum MissingWorkRule {
     private final String description;
 
     MissingWorkRule(String description) {
-        
+        this.description = description;
     }
 
     /**
@@ -41,7 +41,7 @@ public enum MissingWorkRule {
      * @return a short sentence fragment
      */
     public String description() {
-        return null;
+        return description;
     }
 
     /**
