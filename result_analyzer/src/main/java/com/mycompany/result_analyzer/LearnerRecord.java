@@ -24,7 +24,7 @@ public record LearnerRecord(String learnerId, Map<String, Score> scores) {
      *
      * @throws IllegalArgumentException if the id is invalid or the map has a null key or value
      */
- public LearnerRecord {
+    public LearnerRecord {
         Ids.require(learnerId, "Learner id");
         if (scores == null) {
             throw new IllegalArgumentException("Scores are required");

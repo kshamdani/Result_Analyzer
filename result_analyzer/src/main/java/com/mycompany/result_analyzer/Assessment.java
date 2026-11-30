@@ -22,7 +22,7 @@ public record Assessment(String id, String category, BigDecimal maxScore, BigDec
      *
      * @throws IllegalArgumentException if any field breaks the rules
      */
-    public Assessment{
+    public Assessment {
         Ids.require(id, "Assessment id");
         Ids.require(category, "Category");
         if (maxScore == null || maxScore.signum() <= 0) {

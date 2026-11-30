@@ -36,13 +36,17 @@ public record RoundingRule(int scale, RoundingMode mode) {
     }
 
     /**
-     * Rounds a value.
+     * Rounds the exact quotient numerator / denominator. {@link BigDecimal#divide(BigDecimal, int,
+     * RoundingMode)} rounds the true mathematical quotient once, so no earlier rounding can push a
+     * value that is exactly on a tie to the wrong side.
      *
-     * @param value the exact value
-     * @return the value with this rule's scale and mode applied
+     * @param numerator the exact numerator
+     * @param denominator the exact denominator, greater than zero
+     * @return the quotient with this rule's scale and mode applied
+     * @throws ArithmeticException if the denominator is zero
      */
-    public BigDecimal apply(BigDecimal value) {
-        return value.setScale(scale, mode);
+    public BigDecimal round(BigDecimal numerator, BigDecimal denominator) {
+        return numerator.divide(denominator, scale, mode);
     }
 
     /**

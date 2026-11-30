@@ -12,17 +12,18 @@ import java.util.regex.Pattern;
 final class Ids {
     
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]{0,31}");
-    private Ids(){} 
-    
+
+    private Ids() {}
+
     /**
-     * Check one identifier.
-     * 
-     * @param value is the text to check
-     * @param what is a label used in the error message, for example,"Learner id"
+     * Checks one identifier.
+     *
+     * @param value the text to check
+     * @param what a label used in the error message, such as "Learner id"
      * @return the same value, so the call can be used inside an assignment
-     * @throws IllegalArguementException if the value is null or has the wrong shape.
+     * @throws IllegalArgumentException if the value is null or has the wrong shape
      */
-    static String require (String value, String what){
+    static String require(String value, String what) {
         if (value == null) {
             throw new IllegalArgumentException(what + " is required");
         }

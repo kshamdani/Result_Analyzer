@@ -26,8 +26,6 @@ import java.util.Set;
  */
 public final class WeightedPolicy implements CalculationPolicy {
 
-    // Working precision only. This is not a grading rounding step: see RoundingRule.
-    private static final MathContext WORKING = MathContext.DECIMAL128;
     private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
 
     private final String name;
@@ -36,13 +34,14 @@ public final class WeightedPolicy implements CalculationPolicy {
     private final List<DropLowestRule> dropRules;
 
     /**
-     * Creates a policy with drop lowest rules.
+     * Creates a policy with drop-lowest rules.
      *
-     * @param name a non blank name for reports
+     * @param name a non-blank name for reports
      * @param missingRule how missing work is treated
      * @param rounding the one rounding step applied to the final percentage
-     * @param dropRules drop lowest rules, at most one per category
-     * @throws IllegalArgumentException if anything is null or two rules share a category
+     * @param dropRules drop-lowest rules, at most one per category
+     * @throws IllegalArgumentException if anything is null or two rules share a
+     * category
      */
     public WeightedPolicy(
             String name,
@@ -69,9 +68,9 @@ public final class WeightedPolicy implements CalculationPolicy {
     }
 
     /**
-     * Creates a policy with no drop lowest rules.
+     * Creates a policy with no drop-lowest rules.
      *
-     * @param name a non blank name for reports
+     * @param name a non-blank name for reports
      * @param missingRule how missing work is treated
      * @param rounding the one rounding step applied to the final percentage
      */
@@ -95,12 +94,24 @@ public final class WeightedPolicy implements CalculationPolicy {
 
     @Override
     public LearnerResult calculate(LearnerRecord record, List<Assessment> assessments) {
+        Set<String> seen = new HashSet<>();
+        for (Assessment a : assessments) {
+            if (!seen.add(a.id())) {
+                throw new IllegalArgumentException("Duplicate assessment id " + a.id());
+            }
+        }
         // Step 1: decide, per assessment, whether it has a value to count.
         List<DropLowestRule.Candidate> candidates = new ArrayList<>();
         Map<String, LineStatus> statuses = new HashMap<>();
         for (Assessment a : assessments) {
             switch (record.scoreFor(a.id())) {
                 case Score.Recorded r -> {
+                    // A LearnerRecord can be built by hand, so do not trust it blindly.
+                    if (r.value().compareTo(a.maxScore()) > 0) {
+                        throw new IllegalArgumentException(
+                                "Score " + r.value().toPlainString() + " is above the maximum "
+                                + a.maxScore().toPlainString() + " for " + a.id());
+                    }
                     candidates.add(new DropLowestRule.Candidate(a, r.value()));
                     statuses.put(a.id(), LineStatus.COUNTED);
                 }
@@ -125,25 +136,29 @@ public final class WeightedPolicy implements CalculationPolicy {
             statuses.put(id, LineStatus.DROPPED_LOWEST);
         }
 
-        // Step 3: weighted sum over what is left, at working precision (no rounding yet).
+        // Step 3: weighted sum over what is left, as one exact fraction numerator / denominator.
+        // Adding w*e/m to n/d gives (n*m + w*e*d) / (d*m): only multiplications and additions.
         BigDecimal countedWeight = BigDecimal.ZERO;
-        BigDecimal weightedFractions = BigDecimal.ZERO;
+        BigDecimal numerator = BigDecimal.ZERO;
+        BigDecimal denominator = BigDecimal.ONE;
         for (DropLowestRule.Candidate c : candidates) {
             if (dropped.contains(c.assessment().id())) {
                 continue;
             }
             BigDecimal weight = c.assessment().weight();
+            BigDecimal max = c.assessment().maxScore();
             countedWeight = countedWeight.add(weight);
-            weightedFractions =
-                    weightedFractions.add(
-                            weight.multiply(c.earned()).divide(c.assessment().maxScore(), WORKING));
+            numerator = numerator.multiply(max).add(weight.multiply(c.earned()).multiply(denominator));
+            denominator = denominator.multiply(max);
         }
 
-        // Step 4: the one rounding boundary.
+        // Step 4: the one rounding boundary: percent = 100 * numerator / (denominator * weight).
         Optional<BigDecimal> finalPercent = Optional.empty();
         if (countedWeight.signum() > 0) {
-            BigDecimal exact = weightedFractions.multiply(HUNDRED).divide(countedWeight, WORKING);
-            finalPercent = Optional.of(rounding.apply(exact));
+            finalPercent
+                    = Optional.of(
+                            rounding.round(
+                                    numerator.multiply(HUNDRED), denominator.multiply(countedWeight)));
         }
 
         List<LineItem> lines = new ArrayList<>();

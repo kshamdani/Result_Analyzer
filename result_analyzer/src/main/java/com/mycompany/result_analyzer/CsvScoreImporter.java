@@ -7,6 +7,8 @@ package com.mycompany.result_analyzer;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
+import java.io.StringReader;
+import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,8 +33,39 @@ import java.util.Map;
  * @author Koosha Shamdani
  */
 public final class CsvScoreImporter {
-    
-public static ImportResult importFrom(Gradebook gradebook, Reader reader) throws IOException {
+
+    private CsvScoreImporter() {}
+
+    /**
+     * Imports from text already in memory.
+     *
+     * @param gradebook the Gradebook to update
+     * @param csv the CSV text
+     * @return what was accepted and rejected
+     */
+    public static ImportResult importText(Gradebook gradebook, String csv) {
+        if (csv == null) {
+            throw new IllegalArgumentException("CSV text is required");
+        }
+        try (Reader reader = new StringReader(csv)) {
+            return importFrom(gradebook, reader);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e); // a StringReader cannot actually fail
+        }
+    }
+
+    /**
+     * Imports from a reader. The caller owns and closes the reader.
+     *
+     * @param gradebook the Gradebook to update
+     * @param reader the source of CSV lines
+     * @return what was accepted and rejected
+     * @throws IOException if reading fails (rows already applied stay applied)
+     */
+    public static ImportResult importFrom(Gradebook gradebook, Reader reader) throws IOException {
+        if (gradebook == null || reader == null) {
+            throw new IllegalArgumentException("Gradebook and reader are required");
+        }
         BufferedReader lines = new BufferedReader(reader);
         List<RejectedRow> rejected = new ArrayList<>();
         Map<String, Integer> firstSeen = new HashMap<>();
@@ -41,6 +74,9 @@ public static ImportResult importFrom(Gradebook gradebook, Reader reader) throws
         String line;
         while ((line = lines.readLine()) != null) {
             lineNumber++;
+            if (lineNumber == 1 && line.startsWith("\uFEFF")) {
+                line = line.substring(1); // spreadsheet programs often add a byte-order mark
+            }
             if (line.isBlank()) {
                 continue;
             }
@@ -85,8 +121,7 @@ public static ImportResult importFrom(Gradebook gradebook, Reader reader) throws
             }
             gradebook.recordScore(learnerId, assessmentId, points);
         }
-        // Only reached if the Gradebook accepted the row
+        // Only reached if the Gradebook accepted the row, so rejected rows never block later ones.
         firstSeen.put(key, lineNumber);
     }
-    
 }
