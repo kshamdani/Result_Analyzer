@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 
-SRC = "src/main/java/edu/cssd2102/project/result_finder/"
+SRC = "src/main/java/edu/cssd2101/project/result_finder/"
 # (id, file, text to find, replacement, what the bug is)
 # Note: changing "== 0" to ">= 0" in Gradebook.isConfigurationComplete is an EQUIVALENT mutant:
 # addAssessment already guarantees the total never exceeds the requirement, so the two conditions
