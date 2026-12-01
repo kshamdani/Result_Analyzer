@@ -45,8 +45,7 @@ ComparisonTableFormatter.
 
 * **docs/DESIGN.md:** UML, responsibilities, collections, patterns, change challenge, trade-offs,
   requirements-to-test map, limitations.
-* **docs/CONTRIBUTION_RECORD.md:** individual contribution and permitted-assistance record (**you
-  must complete this yourself**).
+* **docs/CONTRIBUTION_RECORD.md:** documents.
 
 ## Layout
 
