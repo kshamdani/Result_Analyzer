@@ -1,15 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Record.java to edit this template
- */
 package edu.cssd2101.project.result_finder;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * All earlier arithmetic uses 34 significant digits (MathContext.DECIMAL128), which is working
- * precision and not a grading decision. Line items are never rounded.
+ * All earlier arithmetic uses the single documented place. The final percentage of one learner.
+ * All earlier arithmetic is exact (sums of fractions kept as numerator and denominator), so this
+ * is the only step that discards digits. Line items and counted weights are never rounded.
  *
  * @param scale digits kept after the decimal point, 0 to 6
  * @param mode how ties and remainders are resolved, for example HALF_UP

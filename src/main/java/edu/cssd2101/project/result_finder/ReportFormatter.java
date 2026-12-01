@@ -1,9 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package edu.cssd2101.project.result_finder;
 
+/**
+ * Turns a finished {@link ResultReport} into text. Formatters only read the
+ * report, they never calculate.
+ * A new output style (CSV, HTML) cannot affect any grade.
+ * @author Koosha Shamdani
+ */
 public interface ReportFormatter {
 
     /**
