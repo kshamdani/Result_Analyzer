@@ -5,7 +5,7 @@
   <artifactId>result-finder</artifactId>
   <version>1.0.0</version>
   <name>result-finder</name>
-  <description>CSSD2102 project: synthetic course-results analyzer</description>
+  <description>CSSD2101 project: synthetic course-results analyzer</description>
 
   <properties>
     <java.release>21</java.release>
@@ -73,7 +73,7 @@
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.5.0</version>
         <configuration>
-          <mainClass>edu.cssd2102.project.result_finder.Main</mainClass>
+          <mainClass>edu.cssd2101.project.result_finder.Main</mainClass>
         </configuration>
       </plugin>
     </plugins>
