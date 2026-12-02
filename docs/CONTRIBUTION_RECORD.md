@@ -41,7 +41,7 @@ project. No other lab code is reused.
 
 | Phase | What I did | Evidence |
 |---|---|---|
-| 1. Define | Read the course addendum and my written outline. | `docs/DESIGN.md` §1, §4 |
-| 2. Design | Created the initial project structure using the design materials as a starting point. | `docs/DESIGN.md` §2–§7 |
-| 3. Implement | Wrote the production code and tests in stages. | `src/main/java/`, `src/test/java/` |
-| 4. Validate | Measured coverage, ran oracle tests, property tests, and mutation checks. | `docs/DESIGN.md` §9–§10, `scripts/mutation_check.py` |
+| 1. Define | Read the course addendum and my written outline, and turned them into a scope, invariants, and success criteria. | `docs/DESIGN.md` §1, §4 |
+| 2. Design | Claude AI produced a UML class diagram (Mermaid), a rule ownership table, a collections comparison, and a pattern justification. I then used those as a starting point to create the initial structure of the project. | `docs/DESIGN.md` §2–§7 |
+| 3. Implement | Wrote the production code and tests in stages. I first got the basic logic to work before adding more complex ideas. Then revised it with exact arithmetic, hardening, and the policy comparison extension. | `src/main/java/`, `src/test/java/` |
+| 4. Validate | Measured coverage, ran the oracle test, property tests, and mutation check, and wrote the limitations section. | `docs/DESIGN.md` §9–§10, `scripts/mutation_check.py` |
