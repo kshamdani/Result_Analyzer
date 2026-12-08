@@ -19,7 +19,7 @@ project. No other lab code is reused.
 * The weighted sum is kept as one exact fraction and rounded once. The first version summed 34 digit quotients; I replaced it with exact arithmetic after auditing it.
 
 **Things I tested or debugged myself, with evidence:**
-* 78 tests pass. JaCoCo 0.8.11 shows 99.1% line and 97.8% branch coverage.
+* 78 tests pass. JaCoCo 0.8.15 shows 99.3% line and 98.3% branch coverage.
 * Javadoc with -Xdoclint:all -Werror is clean.
 * An independent exact-arithmetic oracle matched the code on 20,000 random configurations.
   An exhaustive search of 54,304 exact rounding ties found no wrong rounding in the first
