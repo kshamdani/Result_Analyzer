@@ -171,15 +171,15 @@ adding a loop in WeightedPolicy.calculate.
 
 | Requirement | Tests |
 |---|---|
-| A zero contributes zero; missing follows the selected policy | PolicyTest.zeroContributesZeroWhileMissingFollowsThePolicy, lineStatusesExplainWhatWasIncludedAndExcluded, ValuesTest.zeroAndMissingAreDifferentValues |
-| Scores at minimum, maximum and rounding boundaries are stable | GradebookTest.scoresExactlyAtMinimumAndMaximumAreAccepted, scoresJustOutsideTheRange…, PolicyTest.minimumAndMaximumScoresGive…, roundingBoundaryIsStable, theRoundingModeIsThePolicysChoice |
-| Rounding occurs once | PolicyTest.roundingHappensOnlyOnceAtTheEnd (33.3 not 33.4) |
-| Weights outside the total are rejected before calculation | GradebookTest.weightsAboveTheRequiredTotal…, weightsBelowTheTotalBlockCalculation, anEmptyConfigurationCannotBeCalculated, aNonStandardRequiredTotalIsHonoured |
-| Formatting the same immutable report twice is identical | ReportTest.formattingTheSameReportTwiceGivesIdenticalText, equalInputsGiveEqualReports…, aReportIsASnapshot…, reportCollectionsCannotBeModified |
-| Report explains included and excluded values; deterministic order | ReportTest.theTextExplainsIncludedAndExcludedValues, learnersAreSortedAndAssessmentsFollowConfigurationOrder |
-| Invalid import reports every rejected row without corrupting valid records | CsvImportTest.everyRejectedRowIsReported…, rejectedRowsDoNotCorruptValidRecords, aRejectedDuplicateDoesNotOverwrite…, aRowRejectedForRange… |
+| A zero contributes zero; missing follows the selected policy | PolicyTest. 0 contributes 0 while missing follows the policy, lineStatuses explain what was included and excluded, ValuesTest. 0 and missing are different values |
+| Scores at minimum, maximum and rounding boundaries are stable | GradebookTest. Scores exactly at minimum and maximum are accepted, scores just outside the range, PolicyTest. Minimum and maximum scores, rounding boundary is stable, the rounding mode is the policy choice |
+| Rounding occurs once | PolicyTest. Rounding happens only once at the end (33.3 not 33.4) |
+| Weights outside the total are rejected before calculation | GradebookTest. Weights above the required total, weights below the total block calculation, an empty configuration cannot be calculated, a non standard required total is honoured |
+| Formatting the same immutable report twice is identical | ReportTest. Formatting the same report twice times identical text, equal inputs give equal reports, a report is a snapshot, report collections cannot be modified |
+| Report explains included and excluded values; deterministic order | ReportTest. the text explains included and excluded values, learners are not sorted and assessments follow configuration order |
+| Invalid import reports every rejected row without corrupting valid records | CsvImportTest. Every rejected row is reported, rejected rows do not corrupt valid records, a rejected duplicate does not overwrite, a rejected for range |
 | Change challenge (drop lowest, ties, unchanged scores) | all of DropLowestTest |
-| Rejected calls leave state unchanged; encapsulation | GradebookTest.scoresJustOutsideTheRange…, returnedAssessmentListCannotChangeTheGradebook, ValuesTest.learnerRecordIsADefensiveCopy |
+| Rejected calls leave state unchanged; encapsulation | GradebookTest. Scores just outside the range, returns assessment list cannot change the Gradebook, ValuesTest. Learner record is a defensive copy |
 | Synthetic, repeatable data | SyntheticDataTest |
 | Exact arithmetic, ties round half up | OracleTest (20,000 random configurations vs an independent BigInteger implementation; exhaustive search of exact ties with maxima 3, 7, 9) |
 | Behaviour under failure (reader dies mid import, forged records, null arguments, a policy that throws) | RobustnessTest |
