@@ -2,7 +2,7 @@
 
 **Team:** individual project (one member).
 
-**Permitted assistance:** AI assistance (Claude, Anthropic) was used to assist the created the python file, as mentioned in the design document.
+**Permitted assistance:** AI assistance (Claude, Anthropic) was used to create the python test file, as well as creating a diagram for the initial structure of the project, as mentioned in the design document.
 
 **Source reuse:** the Maven setup (plugin versions, mvnw, Javadoc/JaCoCo configuration) follows my Lab 4
 project. No other lab code is reused.
